@@ -1,0 +1,6 @@
+# Repo'da doim LF (Biome formatteri LF kutadi; Windows autocrlf CRLF qilmasin)
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary

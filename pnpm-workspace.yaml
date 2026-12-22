@@ -1,0 +1,12 @@
+# pnpm 10 paketlarning postinstall skriptlarini default bloklaydi — ruxsat etilganlar ro'yxati
+onlyBuiltDependencies:
+  - "@biomejs/biome"
+  - esbuild
+  - lefthook
+  - sharp
+  - unrs-resolver
+
+# Skripti kerak emas (next-intl ichidagi ixtiyoriy asboblar) — ogohlantirish chiqmasin
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - "@swc/core"

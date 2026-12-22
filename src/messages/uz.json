@@ -1,0 +1,52 @@
+{
+	"common": {
+		"loading": "Yuklanmoqda...",
+		"noData": "Ma'lumot topilmadi",
+		"search": "Qidirish",
+		"perPage": "Sahifadagi qatorlar",
+		"retry": "Qayta urinish",
+		"forbidden": "Bu sahifaga ruxsatingiz yo'q",
+		"notFound": "Sahifa topilmadi",
+		"backHome": "Bosh sahifaga qaytish",
+		"toggleTheme": "Mavzuni almashtirish",
+		"toggleSidebar": "Yon panelni yig'ish/ochish",
+		"language": "Til",
+		"logout": "Chiqish"
+	},
+	"nav": {
+		"dashboard": "Bosh sahifa",
+		"users": "Foydalanuvchilar"
+	},
+	"dashboard": {
+		"title": "Bosh sahifa",
+		"welcome": "Xush kelibsiz, {name}!"
+	},
+	"auth": {
+		"title": "Tizimga kirish",
+		"username": "Login",
+		"password": "Parol",
+		"submit": "Kirish",
+		"submitting": "Kirilmoqda..."
+	},
+	"validation": {
+		"required": "Majburiy maydon",
+		"tooLong": "Juda uzun qiymat"
+	},
+	"errors": {
+		"unknown": "Noma'lum xatolik yuz berdi",
+		"network": "Server bilan aloqa yo'q. Internetni tekshiring",
+		"server": "Serverda xatolik. Birozdan keyin urinib ko'ring",
+		"forbidden": "Bu amalga ruxsatingiz yo'q",
+		"tooManyRequests": "Juda ko'p urinish. {seconds} soniyadan keyin qayta urinib ko'ring"
+	},
+	"users": {
+		"title": "Foydalanuvchilar",
+		"columns": {
+			"fullName": "F.I.Sh.",
+			"username": "Login",
+			"phone": "Telefon",
+			"status": "Holati"
+		},
+		"status": { "active": "Faol", "inactive": "Nofaol" }
+	}
+}

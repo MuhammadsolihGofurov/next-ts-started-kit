@@ -1,0 +1,52 @@
+{
+	"common": {
+		"loading": "Loading...",
+		"noData": "No data found",
+		"search": "Search",
+		"perPage": "Rows per page",
+		"retry": "Retry",
+		"forbidden": "You don't have access to this page",
+		"notFound": "Page not found",
+		"backHome": "Back to home",
+		"toggleTheme": "Toggle theme",
+		"toggleSidebar": "Collapse/expand sidebar",
+		"language": "Language",
+		"logout": "Log out"
+	},
+	"nav": {
+		"dashboard": "Dashboard",
+		"users": "Users"
+	},
+	"dashboard": {
+		"title": "Dashboard",
+		"welcome": "Welcome, {name}!"
+	},
+	"auth": {
+		"title": "Sign in",
+		"username": "Username",
+		"password": "Password",
+		"submit": "Sign in",
+		"submitting": "Signing in..."
+	},
+	"validation": {
+		"required": "Required field",
+		"tooLong": "Value is too long"
+	},
+	"errors": {
+		"unknown": "An unknown error occurred",
+		"network": "No connection to the server. Check your internet",
+		"server": "Server error. Please try again later",
+		"forbidden": "You don't have permission for this action",
+		"tooManyRequests": "Too many attempts. Try again in {seconds} seconds"
+	},
+	"users": {
+		"title": "Users",
+		"columns": {
+			"fullName": "Full name",
+			"username": "Username",
+			"phone": "Phone",
+			"status": "Status"
+		},
+		"status": { "active": "Active", "inactive": "Inactive" }
+	}
+}

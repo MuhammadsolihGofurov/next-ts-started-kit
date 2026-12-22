@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ranglar RGB kanallari bilan — `bg-primary/50` kabi shaffoflik eski brauzerlarda ham ishlaydi */
+@layer base {
+	:root {
+		--color-background: 255 255 255;
+		--color-foreground: 23 23 23;
+		--color-muted: 115 115 115;
+		--color-border: 229 229 229;
+		--color-primary: 26 110 86;
+		--color-primary-foreground: 255 255 255;
+		--color-danger: 220 38 38;
+		color-scheme: light;
+	}
+
+	.dark {
+		--color-background: 10 10 10;
+		--color-foreground: 237 237 237;
+		--color-muted: 163 163 163;
+		--color-border: 38 38 38;
+		--color-primary: 52 168 131;
+		--color-primary-foreground: 10 10 10;
+		--color-danger: 248 113 113;
+		color-scheme: dark;
+	}
+}
