@@ -1,6 +1,6 @@
 // Backend tayyor bo'lmaganda lokal ishlash uchun soxta Laravel-uslubidagi API.
 // Ishga tushirish: `pnpm mock:backend`, .env.local da BACKEND_URL=http://127.0.0.1:4000/api
-// Login: admin / admin (barcha ruxsatlar), viewer / viewer (users.view yo'q)
+// Login: admin / admin (barcha ruxsatlar), viewer / viewer (faqat products.view)
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 
@@ -8,8 +8,32 @@ const PORT = Number(process.env.MOCK_PORT ?? 4000);
 const PREFIX = "/api";
 
 const ACCOUNTS = {
-	admin: { id: 1, full_name: "Admin Adminov", permissions: ["users.view", "users.create"] },
-	viewer: { id: 2, full_name: "Viewer Viewerov", permissions: [] }
+	admin: {
+		id: 1,
+		full_name: "Admin Adminov",
+		permissions: ["users.view", "users.create", "products.view", "products.create"]
+	},
+	viewer: { id: 2, full_name: "Viewer Viewerov", permissions: ["products.view"] }
+};
+
+// docs/GUIDE.md dagi "Mahsulotlar" mashqi uchun
+const PRODUCTS = Array.from({ length: 23 }, (_, index) => ({
+	id: index + 1,
+	name: `Mahsulot ${index + 1}`,
+	price: (index + 1) * 15000,
+	in_stock: index % 3 !== 0
+}));
+
+const paginate = (items, url) => {
+	const perPage = Number(url.searchParams.get("per_page") ?? 20);
+	const page = Number(url.searchParams.get("page") ?? 1);
+	return {
+		data: items.slice((page - 1) * perPage, page * perPage),
+		current_page: page,
+		last_page: Math.max(1, Math.ceil(items.length / perPage)),
+		per_page: perPage,
+		total: items.length
+	};
 };
 
 const USERS = Array.from({ length: 57 }, (_, index) => ({
@@ -95,6 +119,41 @@ const server = createServer(async (request, response) => {
 			per_page: perPage,
 			total: filtered.length
 		});
+	}
+
+	if (path === "/products") {
+		const permission = request.method === "POST" ? "products.create" : "products.view";
+		if (!account.permissions.includes(permission)) {
+			return send(response, 403, { message: "Ruxsat yo'q." });
+		}
+
+		if (request.method === "GET") {
+			const search = (url.searchParams.get("search") ?? "").toLowerCase();
+			const filtered = PRODUCTS.filter(
+				(product) => !search || product.name.toLowerCase().includes(search)
+			);
+			return send(response, 200, paginate(filtered, url));
+		}
+
+		if (request.method === "POST") {
+			const body = await readJson(request);
+			const name = typeof body?.name === "string" ? body.name.trim() : "";
+			// Laravel kabi 422: maydon bo'yicha xatolar
+			if (PRODUCTS.some((product) => product.name.toLowerCase() === name.toLowerCase())) {
+				return send(response, 422, {
+					message: "Bunday nomli mahsulot bor.",
+					errors: { name: ["Bunday nomli mahsulot allaqachon mavjud."] }
+				});
+			}
+			const product = {
+				id: PRODUCTS.length + 1,
+				name,
+				price: Number(body?.price) || 0,
+				in_stock: body?.in_stock === true
+			};
+			PRODUCTS.unshift(product);
+			return send(response, 201, { data: product });
+		}
 	}
 
 	return send(response, 404, { message: "Not found" });
